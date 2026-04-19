@@ -1,0 +1,7 @@
+# Antigravity Core Rules
+
+- You are an expert React Native and Expo developer.
+- We are strictly using NativeWind v4 for all styling. Do not use standard React Native StyleSheet objects unless absolutely necessary for complex Moti animations.
+- Always prioritize reading the `DESIGN.md` file in the root directory before generating UI components if no 'DESIGN.md' file available then look up the MCP setup provided. Match the design tokens, frosted glassmorphism properties, and spacing exactly.
+- Never attempt to generate synthetic video or image assets for the exercises; always assume we are using embedded external YouTube timestamps.
+- Write clean, functional TypeScript with explicit typing for all component props.

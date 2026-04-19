@@ -1,57 +1,55 @@
+/**
+ * Tujuan: Struktur navigasi utama (Tab Navigation) untuk aplikasi.
+ * Dipakai oleh: RootLayout (app/_layout.tsx)
+ * Dependensi: expo-router, @expo/vector-icons
+ * Fungsi utama: TabLayout
+ * Side effect: Merender UI tab bar.
+ */
 import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
-
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
-
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
-  color: string;
-}) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
-}
+import { Tabs } from 'expo-router';
+import { FontAwesome5 } from '@expo/vector-icons';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
+        tabBarActiveTintColor: '#06B6D4',
+        tabBarInactiveTintColor: '#acb3b7',
+        tabBarStyle: {
+          backgroundColor: '#f7f9fb',
+          borderTopWidth: 0,
+          elevation: 0,
+          shadowOpacity: 0,
+        },
+        headerStyle: {
+          backgroundColor: '#f7f9fb',
+          elevation: 0,
+          shadowOpacity: 0,
+        },
+        headerTitleStyle: {
+          fontFamily: 'PlusJakartaSans_700Bold',
+          color: '#2c3437',
+        },
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
-                {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
+          title: 'Library',
+          tabBarIcon: ({ color }) => <FontAwesome5 name="dumbbell" size={24} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="today"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: 'Today',
+          tabBarIcon: ({ color }) => <FontAwesome5 name="calendar-day" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="journey"
+        options={{
+          title: 'Journey',
+          tabBarIcon: ({ color }) => <FontAwesome5 name="route" size={24} color={color} />,
         }}
       />
     </Tabs>
